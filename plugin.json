@@ -1,0 +1,11 @@
+{
+  "name": "untangled",
+  "displayName": "Untangled",
+  "version": "1.0.0",
+  "description": "Investigate and improve codebase architecture, lifecycle correctness, agent navigation, and change friction through focused untangling or sustained repository improvement campaigns.",
+  "suggestedPrompts": [
+    "Run a sustained untangled improvement campaign across this codebase",
+    "Audit the architecture and change friction of this repository (read-only)",
+    "Untangle coupling and hidden lifecycle state in a specific subsystem"
+  ]
+}

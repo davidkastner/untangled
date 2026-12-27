@@ -1,0 +1,4 @@
+interface:
+  display_name: "Untangled"
+  short_description: "Deep codebase improvement with verified campaign coverage"
+  default_prompt: "Use $untangled for a deep improvement campaign across this codebase, investigating architecture, lifecycles, agent navigation, organization, and verification friction, and continuing through verified changes until the campaign completion criteria are met."
