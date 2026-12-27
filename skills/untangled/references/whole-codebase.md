@@ -56,11 +56,11 @@ importance varies by project; none requires an edit quota or a new abstraction.
 
 | Lens | Investigation that establishes depth |
 | --- | --- |
-| Architecture and ownership | Follow a real policy change through callers, data transformations, providers, and effects. Identify which decisions must change together and why. Compare alternatives when restructuring a consequential boundary. |
+| Architecture and ownership | Follow a real policy change through callers, data transformations, providers, and effects. Identify which decisions must change together and why, including split conventions across modules, speculative configurability, defensive slop at internal boundaries, and scattered environment/clock/cwd reads. Compare alternatives when restructuring a consequential boundary. |
 | Lifecycles and correctness | Read [state-machines.md](state-machines.md). Identify actual writers, guards, commit points, and recovery paths. Exercise relevant adverse event orders; trace across modules and processes where the lifecycle crosses them. |
-| Agent navigation and interfaces | Start from the normal README, command, or public API without relying on your accumulated knowledge. Find the owner, make or rehearse a realistic change, and diagnose a failure. Identify misleading names, hidden prerequisites, repeated context, and opaque diagnostics. |
-| Organization and retained knowledge | Inspect competing implementations, stalled migrations, generated artifacts, dependencies, docs, comments, and workspace producers. Establish consumers and retained value before consolidation or removal. Use [safe-cleanup.md](safe-cleanup.md) and [comments.md](comments.md) when applicable. |
-| Verification and development friction | Run the ordinary focused checks, inspect what they actually protect, and measure setup and feedback costs. Examine missing failure coverage, heavyweight imports, incidental snapshots, and checks detached from the production path. Preserve independent expected outcomes. |
+| Agent navigation and interfaces | Start from the normal README, command, or public API without relying on your accumulated knowledge. Find the owner, make or rehearse a realistic change, and diagnose a failure. Identify misleading names, hidden prerequisites, split conventions, poisoned context (stale `AGENTS.md`/`CLAUDE.md`/README claims or authority-laundering comments), repeated context, and opaque diagnostics. |
+| Organization and retained knowledge | Inspect competing implementations, stalled migrations, unused knobs, generated artifacts, dependencies, docs, agent instructions, comments, and workspace producers. Audit comments, docstrings, and repo instructions routinely with [comments.md](comments.md) so non-essential or poisoning prose does not persist. Establish consumers and retained value before consolidation or removal with [safe-cleanup.md](safe-cleanup.md). |
+| Verification and development friction | Run the ordinary focused checks, inspect what they actually protect, and measure setup and feedback costs. Examine missing failure coverage, hollow or tautological tests (mocking out the real logic or only asserting no exception), ambient environment coupling, heavyweight imports, incidental snapshots, and checks detached from the production path. Preserve independent expected outcomes. |
 
 Follow at least an ordinary and a relevant failure or recovery path for each
 significant behavior. Where there are materially different routes—providers,
@@ -156,7 +156,8 @@ Finish only when:
   evidence above, including important cross-owner interactions;
 - confirmed in-scope problems and valuable feasible improvements discovered by
   that investigation are resolved, rather than merely listed;
-- changed paths are verified, maintained callers/docs are current, and no
+- changed paths are verified, maintained callers, docs, comments, and agent
+  instructions are current and free of verified poisoning claims, and no
   unfinished migration introduced by the campaign remains;
 - before/after tasks support the claimed benefits, regressions are addressed,
   and required checks pass or unchanged pre-existing failures are identified;

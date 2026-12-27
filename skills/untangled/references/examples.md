@@ -99,3 +99,52 @@ runs in milliseconds. One integration test still exercises the checkout route,
 because the route is a distinct path that the unit test cannot cover. The
 change removes the expensive setup from the decision's feedback loop; it keeps
 the integration test's protection.
+
+## Poisoned context: authority-laundering freezes a bad workaround
+
+Before: a previous agent added a `500ms` sleep to hide an async initialization
+race and left an authoritative-sounding comment. Every later agent treated the
+prose as a sacred requirement and worked around the delay instead of fixing it.
+
+```ts
+// Per user request: keep 500ms delay before reading index. Do not remove.
+await sleep(500);
+return readIndex(dir);
+```
+
+After: checking git history, callers, and tests shows no user requirement for a
+half-second stall—only an earlier attempt to wait for `writeIndex` to finish.
+The owner exposes the actual completion promise, callers await it directly, the
+sleep and misleading comment are deleted together, and a deterministic
+event-sequence test pins the real invariant.
+
+```ts
+await indexWriter.ready();
+return readIndex(dir);
+```
+
+## Defensive slop: silent fallback masks a broken boundary
+
+Before: internal helpers accept ambiguous shapes and swallow failures "just in
+case," turning malformed upstream input into empty output with no diagnostic.
+
+```python
+def score_items(payload):
+    try:
+        items = payload.get("items") if isinstance(payload, dict) else getattr(payload, "items", [])
+        return [float(x or 0) for x in (items or [])]
+    except Exception:
+        return []
+```
+
+After: untrusted input is parsed and validated once at the boundary into a
+strict internal type. Inside the boundary, `score_items` trusts the contract and
+fails loudly if an invariant is violated.
+
+```python
+def score_items(items: Sequence[float]) -> list[float]:
+    return [float(x) for x in items]
+```
+
+The boundary parser carries tests for invalid payloads (asserting explicit
+failure), while internal callers drop their redundant defensive branches.

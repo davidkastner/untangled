@@ -10,6 +10,15 @@ project's capabilities, domain correctness and evidence.
 
 ## Decisions to preserve
 
+- **Code is context.** Names, types, schemas, assertions, and tests are
+  executable context enforced by verification; comments, docstrings, and repo
+  instruction files are unverified prose that silently decays. Treat unverified
+  authority claims (`"per user request"`, `"do not touch"`, `"required for
+  compat"`) as hypotheses to check against real contracts and history, and prune
+  prose that cannot earn its keep.
+- **Harden boundaries over defensive slop.** Parse and validate once at entry
+  into strict internal types; fail loudly inside instead of accumulating silent
+  fallbacks, speculative multi-shape coercions, dead knobs, or hollow tests.
 - Diagnose decisions that change together and make their ownership clear. File,
   line, comment or special-case counts do not measure successful simplification.
 - Discover lifecycles from declared invariants and actual event sequences, even
@@ -69,6 +78,13 @@ and owns the change loop; the campaign reference owns coverage and continuity;
 specialized references own their procedures. Resolve conflicting stopping rules
 and ambiguous verbs in place. A working checkpoint is allowed for continuity,
 while a permanent reporting system must earn its cost separately.
+
+**Comments must earn their keep without erasing real rationale.** Unverified
+prose is a context-poisoning vector—especially comments and agent instructions
+that assert false authority or bake in decaying assumptions. Moving enforceable
+facts into code, types, and tests eliminates that rot, while genuinely
+non-derivable context (scientific invariants, units, verified external quirks
+with provenance, deliberate tradeoffs) remains essential.
 
 **Agility has observable consequences.** A typical change should require less
 context, fewer coordinated decisions, and faster useful feedback. Smaller source

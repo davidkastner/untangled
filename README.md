@@ -27,17 +27,24 @@ and get trustworthy feedback—not by line counts, file counts, or cosmetic chur
 ## What it targets
 
 - **Hidden & unnecessary coupling:** duplicated policies, ambient mutable state,
-  leaky pass-through layers, and manual coupling points.
+  scattered environment/clock/cwd reads, leaky pass-through layers, and manual
+  coupling points.
+- **Defensive slop & fragile boundaries:** broad `try/except` swallowing errors,
+  silent fallback defaults, multi-shape internal coercions, and redundant checks
+  replaced by parse-once boundaries and fail-fast contracts.
 - **Implicit state machines & lifecycle bugs:** interdependent flags, stale
   async completions, broken retries, partial persistence, and recovery gaps—with
   event-sequence regression tests at the owning boundary.
-- **Surplus machinery & stalled migrations:** two live paths competing for the
-  same job, repair pipelines where later passes compensate for earlier ones, and
-  dead code verified safe to retire.
-- **Workaround comments & competing context:** narrating or stale comments,
-  suppressions hiding fixable defects, and contradictory plans or docs.
-- **Expensive feedback loops:** slow or detached checks replaced with fast
-  boundary tests alongside preserved integration coverage.
+- **Surplus machinery, split conventions & dead knobs:** stalled migrations,
+  repair pipelines, multiple ways of doing the same job across modules,
+  speculative feature flags/abstractions, and dead code verified safe to retire.
+- **Poisoned context & stale instructions:** non-essential or decaying comments,
+  authority-laundering traps (`"per user request"`, `"do not touch"`),
+  workaround suppressions, and stale `AGENTS.md`/`CLAUDE.md` rules audited under
+  the **code is context** principle.
+- **Expensive feedback & hollow tests:** slow or detached checks and tautological
+  mocked tests replaced with fast boundary checks alongside preserved integration
+  coverage.
 
 Refactors are verified output-identical and kept separate from measured behavior
 changes.
@@ -102,7 +109,7 @@ ln -s ~/Projects/untangled/skills/untangled ~/.gemini/config/plugins/untangled/s
 - [`skills/untangled/references/state-machines.md`](skills/untangled/references/state-machines.md) — finding implicit lifecycles from declared invariants, proving reachability, and leaving event-sequence tests.
 - [`skills/untangled/references/state-chart-review.md`](skills/untangled/references/state-chart-review.md) — visual lifecycle audits and coordinated before/after verification.
 - [`skills/untangled/references/safe-cleanup.md`](skills/untangled/references/safe-cleanup.md) — evidence requirements before removing code, dependencies, docs, or local artifacts.
-- [`skills/untangled/references/comments.md`](skills/untangled/references/comments.md) — removing useless comments and resolving underlying workarounds and suppressions at their source.
+- [`skills/untangled/references/comments.md`](skills/untangled/references/comments.md) — context hygiene for comments, docstrings, and agent instructions: pruning poisoned context, verifying authority claims, and resolving underlying workarounds.
 - [`skills/untangled/references/examples.md`](skills/untangled/references/examples.md) — concrete before/after illustrations of common tangles.
 - [`skills/untangled/references/design-notes.md`](skills/untangled/references/design-notes.md) — design rationale, attribution, and maintenance notes for the skill itself.
 - [`skills/untangled/agents/openai.yaml`](skills/untangled/agents/openai.yaml) — Codex/OpenAI agent interface metadata.
